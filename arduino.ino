@@ -1,60 +1,43 @@
 
 #include <Mouse.h>
 
-const int threshold = 80;
+const int clickthreshold = 220;
+const int thresholdRight = 70;
+const int thresholdLeft = 40;
 
-// EMG sensor pins
-const int sensor1 = A0;
-const int sensor2 = A1;
-const int sensor3 = A2;
-const int sensor4 = A3;
-const int sensor5 = A4;
-
-// Kill switch pin
+const int sensor0 = A0; // click
+const int sensor1 = A1; // left
+const int sensor2 = A2; // right
 const int killSwitch = 7;
 
 void setup() {
-
   pinMode(killSwitch, INPUT);
 
+  Serial.begin(115200);
   Mouse.begin();
-
-  Serial.begin(9600);
 }
 
 void loop() {
 
-  // Check kill switch
-  if (digitalRead(killSwitch) == LOW) {
+  // Check if kill switch is enabled - needs to be connected pin 7 to GND
+  while (digitalRead(killSwitch) == LOW) {
     Mouse.release(MOUSE_LEFT);
-    return;  // Stop mouse actions
+    delay(50);
   }
 
-  // Sensor 1: Move UP
-  if (analogRead(sensor1) > threshold) {
-    Mouse.move(0, -5, 0);
+  int leftvalue = analogRead(sensor1);
+  int rightvalue = analogRead(sensor2);
+  Serial.println(leftvalue);
+
+  // Sensor 2: Move LEFT
+  if (analogRead(sensor1) > thresholdLeft) {
+    Mouse.move(-20, 0, 0);
   }
 
-  // Sensor 2: Move DOWN
-  if (analogRead(sensor2) > threshold) {
-    Mouse.move(0, 5, 0);
+  // Sensor 3: Move RIGHT
+  if (analogRead(sensor2) > thresholdRight) {
+    Mouse.move(20, 0, 0);
   }
 
-  // Sensor 3: Move LEFT
-  if (analogRead(sensor3) > threshold) {
-    Mouse.move(-5, 0, 0);
-  }
-
-  // Sensor 4: Move RIGHT
-  if (analogRead(sensor4) > threshold) {
-    Mouse.move(5, 0, 0);
-  }
-
-  // Sensor 5: LEFT CLICK
-  if (analogRead(sensor5) > threshold) {
-    Mouse.click(MOUSE_LEFT);
-    delay(300);
-  }
-
-  delay(20);
+  delay(20); // delay before the next loop: ~50 reading per second
 }
