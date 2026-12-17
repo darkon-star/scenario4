@@ -56,15 +56,15 @@ void loop() {
       Mouse.move(-moveSpeed, 0, 0);
     }
 
-    if (rightvalue > thresholdRight && upvalue < 40) {
+    elseif (rightvalue > thresholdRight && upvalue < 40) {
       Mouse.move(moveSpeed, 0, 0);
     }
 
-    if (upvalue > thresholdUp) {
+    elseif (upvalue > thresholdUp) {
       Mouse.move(0, -moveSpeed, 0);
     }
 
-    if (downvalue > thresholdDown) {
+    elseif (downvalue > thresholdDown) {
       Mouse.move(0, moveSpeed, 0);
     }
   }
