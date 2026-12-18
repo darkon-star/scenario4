@@ -5,8 +5,8 @@
 const int clickthreshold = 220; // Sets EMG activation threshold for click
 const int thresholdRight = 60; // Sets EMG activation threshold for right
 const int thresholdLeft = 40; // Sets EMG activation threshold for left
-const int thresholdUp = 60; // Sets EMG activation threshold for up
-const int thresholdDown = 60; // Sets EMG activation threshold for down
+const int thresholdUp = 70; // Sets EMG activation threshold for up
+const int thresholdDown = 50; // Sets EMG activation threshold for down
 
 // Pin assignments
 const int sensor0 = A0; // Assigns pin A0 on Arduino to click sensor
